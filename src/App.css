@@ -1,0 +1,489 @@
+@import url("https://fonts.googleapis.com/css2?family=Georgia:wght@400;700&family=Crimson+Text:wght@400;600;700&family=Arial:wght@300;400;500;600;700&display=swap");
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.5rem;
+
+  /* Academic Institution Color Palette */
+  --background: #ffffff;
+  --foreground: #374151;
+  --card: #ffffff;
+  --card-foreground: #374151;
+  --popover: #ffffff;
+  --popover-foreground: #374151;
+  --primary: #1e3a8a;
+  --primary-foreground: #ffffff;
+  --secondary: #f9fafb;
+  --secondary-foreground: #374151;
+  --muted: #f3f4f6;
+  --muted-foreground: #6b7280;
+  --accent: #b45309;
+  --accent-foreground: #ffffff;
+  --destructive: #ef4444;
+  --border: #e5e7eb;
+  --input: #f9fafb;
+  --ring: #1e3a8a;
+
+  /* Academic Custom Variables */
+  --academic-navy: #1e3a8a;
+  --academic-gold: #b45309;
+  --academic-gray: #6b7280;
+  --academic-light-gray: #f9fafb;
+  --academic-border: #e5e7eb;
+
+  /* Typography */
+  --font-serif: "Georgia", "Times New Roman", serif;
+  --font-sans: "Arial", "Helvetica", sans-serif;
+  --font-accent: "Crimson Text", serif;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    scroll-behavior: smooth;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--academic-navy);
+  }
+
+  .serif-font {
+    font-family: var(--font-serif);
+  }
+
+  .accent-font {
+    font-family: var(--font-accent);
+  }
+}
+
+/* Academic Institution Styles */
+.academic-header {
+  background: linear-gradient(135deg, var(--academic-navy) 0%, #2563eb 100%);
+  color: white;
+  padding: 2rem 0;
+  border-bottom: 4px solid var(--academic-gold);
+}
+
+.academic-nav {
+  background: white;
+  border-bottom: 2px solid var(--academic-border);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.academic-nav-item {
+  padding: 1rem 1.5rem;
+  color: var(--academic-navy);
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  border-bottom: 3px solid transparent;
+}
+
+.academic-nav-item:hover,
+.academic-nav-item.active {
+  color: var(--academic-gold);
+  border-bottom-color: var(--academic-gold);
+  background-color: var(--academic-light-gray);
+}
+
+.academic-section {
+  padding: 4rem 0;
+  border-bottom: 1px solid var(--academic-border);
+}
+
+.academic-section:nth-child(even) {
+  background-color: var(--academic-light-gray);
+}
+
+.academic-card {
+  background: white;
+  border: 1px solid var(--academic-border);
+  border-radius: 0.5rem;
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+}
+
+.academic-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+}
+
+.academic-title {
+  color: var(--academic-navy);
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.academic-subtitle {
+  color: var(--academic-gold);
+  font-family: var(--font-accent);
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.academic-text {
+  color: var(--foreground);
+  line-height: 1.7;
+  margin-bottom: 1rem;
+}
+
+.academic-meta {
+  color: var(--academic-gray);
+  font-size: 0.875rem;
+  font-style: italic;
+}
+
+.academic-badge {
+  background: var(--academic-gold);
+  color: white;
+  padding: 0.25rem 0.75rem;
+  border-radius: 1rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.academic-timeline {
+  position: relative;
+  padding-left: 2rem;
+}
+
+.academic-timeline::before {
+  content: "";
+  position: absolute;
+  left: 0.75rem;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--academic-gold);
+}
+
+.academic-timeline-item {
+  position: relative;
+  margin-bottom: 2rem;
+  padding-left: 1.5rem;
+}
+
+.academic-timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -0.5rem;
+  top: 0.5rem;
+  width: 1rem;
+  height: 1rem;
+  background: var(--academic-gold);
+  border-radius: 50%;
+  border: 3px solid white;
+  box-shadow: 0 0 0 3px var(--academic-gold);
+}
+
+.academic-publication {
+  border-left: 4px solid var(--academic-gold);
+  padding-left: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.academic-publication-title {
+  font-family: var(--font-accent);
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--academic-navy);
+  margin-bottom: 0.5rem;
+  line-height: 1.4;
+}
+
+.academic-publication-venue {
+  color: var(--academic-gold);
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.academic-publication-authors {
+  color: var(--academic-gray);
+  font-style: italic;
+  margin-bottom: 0.5rem;
+}
+
+.academic-skill-category {
+  margin-bottom: 2rem;
+}
+
+.academic-skill-category h4 {
+  color: var(--academic-navy);
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+  border-bottom: 2px solid var(--academic-gold);
+  padding-bottom: 0.5rem;
+}
+
+.academic-skill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.academic-skill-tag {
+  background: var(--academic-light-gray);
+  color: var(--academic-navy);
+  padding: 0.5rem 1rem;
+  border-radius: 0.25rem;
+  border: 1px solid var(--academic-border);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.academic-project-card {
+  background: white;
+  border: 1px solid var(--academic-border);
+  border-radius: 0.5rem;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.academic-project-card:hover {
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  transform: translateY(-4px);
+}
+
+.academic-project-header {
+  background: var(--academic-navy);
+  color: white;
+  padding: 1.5rem;
+}
+
+.academic-project-body {
+  padding: 1.5rem;
+}
+
+.academic-contact-card {
+  background: var(--academic-navy);
+  color: white;
+  padding: 2rem;
+  border-radius: 0.5rem;
+  text-align: center;
+}
+
+.academic-reference-card {
+  background: white;
+  border: 2px solid var(--academic-gold);
+  border-radius: 0.5rem;
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.academic-photo {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  border: 4px solid var(--academic-gold);
+  object-fit: cover;
+  margin: 0 auto 2rem;
+  display: block;
+}
+
+.academic-divider {
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--academic-gold),
+    transparent
+  );
+  margin: 3rem 0;
+  border: none;
+}
+
+.academic-button {
+  background: var(--academic-gold);
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.25rem;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-block;
+  transition: all 0.3s ease;
+  border: none;
+  cursor: pointer;
+}
+
+.academic-button:hover {
+  background: #92400e;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(180, 83, 9, 0.3);
+}
+
+.academic-button-secondary {
+  background: transparent;
+  color: var(--academic-navy);
+  border: 2px solid var(--academic-navy);
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.25rem;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-block;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.academic-button-secondary:hover {
+  background: var(--academic-navy);
+  color: white;
+  transform: translateY(-2px);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .academic-section {
+    padding: 2rem 0;
+  }
+
+  .academic-card {
+    padding: 1.5rem;
+  }
+
+  .academic-timeline {
+    padding-left: 1.5rem;
+  }
+
+  .academic-timeline-item {
+    padding-left: 1rem;
+  }
+
+  .academic-photo {
+    width: 150px;
+    height: 150px;
+  }
+}
+
+/* Print Styles */
+@media print {
+  .academic-nav,
+  .academic-button,
+  .academic-button-secondary {
+    display: none;
+  }
+
+  .academic-section {
+    page-break-inside: avoid;
+    padding: 1rem 0;
+  }
+
+  .academic-card {
+    box-shadow: none;
+    border: 1px solid #ccc;
+  }
+
+  body {
+    font-size: 12pt;
+    line-height: 1.4;
+  }
+
+  h1 {
+    font-size: 18pt;
+  }
+  h2 {
+    font-size: 16pt;
+  }
+  h3 {
+    font-size: 14pt;
+  }
+}
+
+/* Scroll Animations */
+.fade-in-up {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.6s ease-out;
+}
+
+.fade-in-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.fade-in-left {
+  opacity: 0;
+  transform: translateX(-30px);
+  transition: all 0.6s ease-out;
+}
+
+.fade-in-left.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.fade-in-right {
+  opacity: 0;
+  transform: translateX(30px);
+  transition: all 0.6s ease-out;
+}
+
+.fade-in-right.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
